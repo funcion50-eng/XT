@@ -2,6 +2,8 @@
 
 XT es una aplicación web adaptable para Windows 11 con un espacio personal de tareas, notas y sesiones de enfoque. Está construida como una web estática instalable (PWA) y puede publicarse en GitHub Pages o Azure Static Web Apps.
 
+**[Abrir XT y probar la app →](https://funcion50-eng.github.io/XT/)** · No hace falta instalar nada ni iniciar sesión.
+
 ## Funciones iniciales
 
 - Crear, completar, filtrar y eliminar tareas.
