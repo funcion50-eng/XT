@@ -440,6 +440,21 @@ textarea:focus-visible {
   color: white;
 }
 
+.home-welcome {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--hero-gradient);
+  box-shadow: var(--shadow);
+}
+
+.home-welcome .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
 .welcome-card::after {
   position: absolute;
   top: -92px;

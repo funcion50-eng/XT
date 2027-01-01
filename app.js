@@ -23,7 +23,6 @@ let timerRunning = false;
 
 const viewContainer = document.querySelector("#view-container");
 const pageTitle = document.querySelector("#page-title");
-const taskCount = document.querySelector("#task-count");
 const toast = document.querySelector("#toast");
 const noteDialog = document.querySelector("#note-dialog");
 
@@ -59,7 +58,6 @@ function loadState() {
     };
   } catch (error) {
     storageAvailable = false;
-    document.querySelector("#storage-label").textContent = "Almacenamiento no disponible";
     showToast("No se pudieron cargar los datos guardados. Los cambios de esta sesión no se sincronizarán.");
   }
 }
@@ -78,7 +76,6 @@ function saveState() {
     return true;
   } catch (error) {
     storageAvailable = false;
-    document.querySelector("#storage-label").textContent = "No se pudieron guardar los cambios";
     showToast("No se pudieron guardar los cambios. Comprueba el espacio disponible en el navegador.");
     return false;
   }
@@ -169,77 +166,9 @@ function renderNoteCards(notes, compact = false) {
 }
 
 function renderHome() {
-  const completed = state.tasks.filter(task => task.done).length;
-  const taskTotal = state.tasks.length;
-  const percent = taskTotal ? Math.round(completed / taskTotal * 100) : 0;
-  const recentTasks = state.tasks.slice(0, 4);
-  const recentNotes = [...state.notes].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 2);
-
   return `
-    <section class="welcome-row">
-      <div>
-        <p class="eyebrow">TU ESPACIO, A TU RITMO</p>
-        <h1>Hola, ¿qué tienes en mente?</h1>
-        <p>Un lugar sencillo para organizar tus ideas y avanzar.</p>
-      </div>
-      <span class="date-chip">${icon("calendar")} ${escapeHtml(formatDate())}</span>
-    </section>
-
-    <section class="dashboard-grid" aria-label="Resumen de XT">
-      <article class="card welcome-card">
-        <div class="welcome-card-copy">
-          <p class="eyebrow">BIENVENIDO A XT</p>
-          <h2>Todo lo importante, en un mismo lugar.</h2>
-          <p>Organiza tus tareas, guarda ideas y reserva un momento para concentrarte.</p>
-        </div>
-        <div class="welcome-illustration" aria-hidden="true"><span>XT</span></div>
-      </article>
-
-      <article class="card progress-card">
-        <div class="card-heading"><h2>Tu progreso</h2><span class="eyebrow">EN TU LISTA</span></div>
-        <div class="progress-number"><strong>${completed}</strong><span>de ${taskTotal} tareas completas</span></div>
-        <progress class="progress-track" aria-label="Tareas completadas" value="${percent}" max="100"></progress>
-        <p class="progress-caption">${taskTotal ? `${percent}% completado. Un paso a la vez.` : "Añade una tarea para empezar a medir tu progreso."}</p>
-        ${quickAddForm()}
-      </article>
-
-      <article class="card tasks-preview">
-        <div class="card-heading">
-          <h2>Próximas tareas</h2>
-          <button class="text-link" type="button" data-view="tasks">Ver todas</button>
-        </div>
-        <ul class="task-list">${renderTaskRows(recentTasks)}</ul>
-      </article>
-
-      <article class="card notes-preview">
-        <div class="card-heading">
-          <h2>Notas recientes</h2>
-          <button class="text-link" type="button" data-action="new-note">Nueva nota</button>
-        </div>
-        <div class="note-grid">${renderNoteCards(recentNotes, true)}</div>
-      </article>
-
-      <article class="card focus-card">
-        <div class="card-heading"><h2>Un momento para ti</h2><span class="action-icon focus">${icon("play")}</span></div>
-        <div class="progress-number"><strong>${formatTimer(timerRemaining)}</strong><span>de enfoque</span></div>
-        <p class="progress-caption">Una sesión corta puede ayudarte a empezar.</p>
-        <button class="button button-primary" type="button" data-action="start-focus">${timerRunning ? "Volver al enfoque" : "Iniciar sesión"}</button>
-      </article>
-    </section>
-
-    <section class="quick-actions" aria-label="Accesos rápidos">
-      <button class="quick-action" type="button" data-view="tasks">
-        <span class="action-icon tasks">${icon("check")}</span>
-        <span><strong>Organiza tu día</strong><span>Revisa tus tareas</span></span>
-      </button>
-      <button class="quick-action" type="button" data-action="new-note">
-        <span class="action-icon notes">${icon("note")}</span>
-        <span><strong>Guarda una idea</strong><span>Crea una nota rápida</span></span>
-      </button>
-      <button class="quick-action" type="button" data-view="focus">
-        <span class="action-icon focus">${icon("play")}</span>
-        <span><strong>Entra en modo foco</strong><span>Tómate un tiempo</span></span>
-      </button>
+    <section class="home-welcome" aria-label="Bienvenido a XT">
+      <p class="eyebrow">BIENVENIDO A XT</p>
     </section>`;
 }
 
@@ -347,7 +276,6 @@ function renderSearch() {
 
 function render() {
   pageTitle.textContent = viewTitles[currentView] || "Inicio";
-  taskCount.textContent = String(state.tasks.filter(task => !task.done).length);
   document.querySelectorAll("[data-view]").forEach(button => {
     button.classList.toggle("is-active", button.dataset.view === currentView);
   });
@@ -563,36 +491,6 @@ document.addEventListener("click", event => {
     case "menu":
       document.querySelector("#sidebar").classList.toggle("is-open");
       break;
-  }
-});
-
-document.querySelector("#global-search").addEventListener("input", event => {
-  searchQuery = event.currentTarget.value;
-  if (searchQuery.trim()) {
-    currentView = "search";
-    render();
-  } else if (currentView === "search") {
-    currentView = "home";
-    render();
-  }
-});
-
-document.querySelector("#global-search").addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    event.currentTarget.value = "";
-    searchQuery = "";
-    if (currentView === "search") setView("home");
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();
-    document.querySelector("#global-search").focus();
-  }
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "n") {
-    event.preventDefault();
-    openNoteDialog(null);
   }
 });
 

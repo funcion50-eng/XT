@@ -8,7 +8,7 @@
     <title>XT — Tu espacio de trabajo</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml">
     <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="stylesheet" href="./styles.css?v=2">
+    <link rel="stylesheet" href="./styles.css?v=3">
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -20,36 +20,13 @@
           <span class="brand-name">XT<span class="brand-period">.</span></span>
         </a>
 
-        <p class="nav-label">ESPACIO DE TRABAJO</p>
         <nav class="primary-nav" aria-label="Navegación principal">
           <button class="nav-item is-active" type="button" data-view="home">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
             <span>Inicio</span>
           </button>
-          <button class="nav-item" type="button" data-view="tasks">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
-            <span>Tareas</span>
-            <span class="nav-count" id="task-count">0</span>
-          </button>
-          <button class="nav-item" type="button" data-view="notes">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
-            <span>Notas</span>
-          </button>
-          <button class="nav-item" type="button" data-view="focus">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>
-            <span>Enfoque</span>
-          </button>
         </nav>
 
-        <div class="sidebar-spacer"></div>
-        <div class="storage-card">
-          <span class="storage-dot" aria-hidden="true"></span>
-          <div>
-            <strong>Espacio personal</strong>
-            <span id="storage-label">Guardado en este dispositivo</span>
-          </div>
-        </div>
-        <p class="sidebar-footnote">XT · Tu espacio, a tu ritmo</p>
       </aside>
 
       <div class="main-column">
@@ -61,11 +38,6 @@
             <span class="topbar-eyebrow">TU ESPACIO</span>
             <span class="topbar-title" id="page-title">Inicio</span>
           </div>
-          <label class="search-box">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="global-search" type="search" placeholder="Buscar en XT" aria-label="Buscar tareas y notas">
-            <kbd>Ctrl K</kbd>
-          </label>
           <button class="icon-button theme-button" type="button" data-action="theme" aria-label="Cambiar tema">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
           </button>

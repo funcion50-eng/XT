@@ -1,8 +1,8 @@
-const CACHE_NAME = "xt-static-v3";
+const CACHE_NAME = "xt-static-v4";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=2",
+  "./styles.css?v=3",
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg"
