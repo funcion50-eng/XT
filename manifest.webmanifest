@@ -1,0 +1,19 @@
+{
+  "name": "XT — Tu espacio de trabajo",
+  "short_name": "XT",
+  "description": "Tareas, notas y sesiones de enfoque en un solo lugar.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#f4f7fb",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

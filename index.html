@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fb">
+    <meta name="description" content="XT reúne tus tareas, notas y sesiones de concentración en un solo espacio.">
+    <title>XT — Tu espacio de trabajo</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="./" aria-label="XT, inicio">
+          <span class="brand-mark">X</span>
+          <span class="brand-name">XT<span class="brand-period">.</span></span>
+        </a>
+
+        <p class="nav-label">ESPACIO DE TRABAJO</p>
+        <nav class="primary-nav" aria-label="Navegación principal">
+          <button class="nav-item is-active" type="button" data-view="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Inicio</span>
+          </button>
+          <button class="nav-item" type="button" data-view="tasks">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            <span>Tareas</span>
+            <span class="nav-count" id="task-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="notes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            <span>Notas</span>
+          </button>
+          <button class="nav-item" type="button" data-view="focus">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>
+            <span>Enfoque</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="storage-card">
+          <span class="storage-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Espacio personal</strong>
+            <span id="storage-label">Guardado en este dispositivo</span>
+          </div>
+        </div>
+        <p class="sidebar-footnote">XT · Tu espacio, a tu ritmo</p>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <button class="icon-button menu-button" type="button" data-action="menu" aria-label="Abrir menú">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="topbar-context">
+            <span class="topbar-eyebrow">TU ESPACIO</span>
+            <span class="topbar-title" id="page-title">Inicio</span>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="global-search" type="search" placeholder="Buscar en XT" aria-label="Buscar tareas y notas">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <button class="icon-button theme-button" type="button" data-action="theme" aria-label="Cambiar tema">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
+          </button>
+          <span class="topbar-avatar" aria-label="Perfil personal">X</span>
+        </header>
+
+        <main id="main-content" class="page-content" tabindex="-1">
+          <div id="view-container"></div>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="note-dialog" id="note-dialog" aria-labelledby="note-dialog-title">
+      <form id="note-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">CAPTURA RÁPIDA</p>
+            <h2 id="note-dialog-title">Nueva nota</h2>
+          </div>
+          <button class="icon-button" type="button" data-action="close-note" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <input type="hidden" name="noteId">
+        <label class="field-label" for="note-title">Título</label>
+        <input class="text-input" id="note-title" name="title" maxlength="80" placeholder="Una idea para recordar" required>
+        <label class="field-label" for="note-body">Nota</label>
+        <textarea class="text-input note-body-input" id="note-body" name="body" maxlength="2000" placeholder="Escribe aquí..." rows="6"></textarea>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-action="close-note">Cancelar</button>
+          <button class="button button-primary" type="submit">Guardar nota</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
