@@ -10,6 +10,7 @@ XT es una aplicación web adaptable para Windows 11 con un espacio personal de t
 - Crear, editar, buscar y eliminar notas.
 - Temporizador de enfoque de 15, 25 o 45 minutos.
 - Tema claro/oscuro y diseño adaptable.
+- Carl, un asistente local para consultar y gestionar tareas y notas; el chat no conserva el historial.
 - Almacenamiento local en el navegador y shell básico disponible sin conexión.
 - Búsqueda rápida con `Ctrl+K` o `⌘K`; `Ctrl+N` crea una nota.
 

@@ -9,6 +9,7 @@ const viewTitles = {
 };
 
 let state = { ...DEFAULT_STATE };
+let carlMessages = [];
 let storageAvailable = true;
 let storageMessageShown = false;
 let currentView = "home";
@@ -113,9 +114,23 @@ function icon(name) {
     note: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
     play: '<path d="m8 5 12 7-12 7z"/>',
     pause: '<path d="M8 5h3v14H8zM15 5h3v14h-3z"/>',
-    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ""}</svg>`;
+}
+
+function carlAvatar() {
+  return `
+    <svg class="carl-avatar-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="29" r="16" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1.5"/>
+      <path d="M10 16c1-8 6-12 14-12s13 4 14 12H10Z" fill="var(--accent)"/>
+      <rect x="5" y="15" width="38" height="5" rx="2" fill="var(--accent-strong)"/>
+      <path d="M9 25h30l-3 7a2 2 0 0 1-2 1H25l-1-2-1 2h-9a2 2 0 0 1-2-1z" fill="var(--accent-strong)"/>
+      <path d="M21 31h6" fill="none" stroke="var(--accent-soft)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M20 39c2 1 6 1 8 0" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`;
 }
 
 function emptyState(title, description, iconName = "note") {
@@ -167,9 +182,111 @@ function renderNoteCards(notes, compact = false) {
 
 function renderHome() {
   return `
-    <section class="home-welcome" aria-label="Bienvenido a XT">
-      <p class="eyebrow">BIENVENIDO A XT</p>
-    </section>`;
+    <div class="home-layout">
+      <section class="home-welcome" aria-label="Bienvenido a XT">
+        <p class="eyebrow">BIENVENIDO A XT</p>
+      </section>
+      <section class="carl-chat" aria-labelledby="carl-title">
+        <header class="carl-chat-header">
+          ${carlAvatar()}
+          <div>
+            <h1 id="carl-title">Carl</h1>
+            <p>Asistente local de tareas y notas</p>
+          </div>
+        </header>
+        <div class="carl-messages" id="carl-messages" role="log" aria-label="Conversación con Carl">
+          <article class="carl-message carl-message-assistant">
+            <span class="carl-message-author">Carl</span>
+            <p>¡Hola! Puedo ayudarte con tus tareas y notas. Prueba “mis tareas”, “añade tarea comprar leche” o “añade nota Idea: llamar a Ana”.</p>
+          </article>
+          ${carlMessages.map(message => `
+            <article class="carl-message carl-message-${message.role}">
+              <span class="carl-message-author">${message.role === "user" ? "Tú" : "Carl"}</span>
+              <p>${escapeHtml(message.text)}</p>
+            </article>`).join("")}
+        </div>
+        <form class="carl-form" data-form="carl">
+          <label class="visually-hidden" for="carl-input">Mensaje para Carl</label>
+          <input class="text-input" id="carl-input" name="message" maxlength="240" placeholder="Escribe un mensaje..." autocomplete="off" required>
+          <button class="carl-send" type="submit" aria-label="Enviar mensaje">${icon("send")}</button>
+        </form>
+        <p class="carl-privacy">Chat local: la conversación no se guarda.</p>
+      </section>
+    </div>`;
+}
+
+function getCarlReply(message) {
+  const normalized = message.trim().toLocaleLowerCase("es");
+
+  if (/^(?:ayuda|qué puedes hacer|que puedes hacer)$/u.test(normalized)) {
+    return "Puedo listar tus tareas y notas, añadir nuevas y marcar tareas como completadas. Por ejemplo: “mis tareas”, “completa tarea 1” o “añade nota Idea: llamar a Ana”.";
+  }
+
+  if (/^(?:hola|buenas|buenos días|buenas tardes|buenas noches)$/u.test(normalized)) {
+    return "¡Hola! ¿Vemos tus tareas o guardamos una nota?";
+  }
+
+  if (/^(?:mis tareas|lista de tareas|ver tareas|qué tareas tengo|que tareas tengo)$/u.test(normalized)) {
+    if (!state.tasks.length) return "Todavía no tienes tareas. Puedes decirme “añade tarea …” para crear una.";
+    const items = state.tasks.slice(0, 8).map((task, index) =>
+      `${index + 1}. ${task.done ? "Completada" : "Pendiente"}: ${task.title}`);
+    const remaining = state.tasks.length - items.length;
+    return `Tienes ${state.tasks.length} tareas:\n${items.join("\n")}${remaining ? `\nY ${remaining} más.` : ""}`;
+  }
+
+  const completionMatch = normalized.match(/^(?:completa|completar|termina|terminar)\s+(?:la\s+)?tarea\s+#?(.+)$/u);
+  if (completionMatch) {
+    const target = completionMatch[1].trim();
+    const task = /^\d+$/u.test(target)
+      ? state.tasks[Number(target) - 1]
+      : state.tasks.find(item => item.title.toLocaleLowerCase("es") === target);
+    if (!task) return "No encuentro esa tarea. Escribe “mis tareas” para ver la lista y sus números.";
+    if (task.done) return `“${task.title}” ya estaba completada.`;
+
+    task.done = true;
+    const saved = saveState();
+    return saved
+      ? `¡Listo! He marcado “${task.title}” como completada.`
+      : `La marqué como completada en esta sesión, pero no pude guardarla en este dispositivo.`;
+  }
+
+  const taskMatch = message.match(/^(?:añade|agrega|crea|apunta)\s+(?:una\s+)?tarea\s+(.+)$/iu);
+  if (taskMatch) {
+    const title = taskMatch[1].trim();
+    if (title.length > 120) return "La tarea es demasiado larga; el límite es de 120 caracteres.";
+    state.tasks.unshift({ id: createId(), title, done: false });
+    const saved = saveState();
+    return saved
+      ? `Anotado: “${title}”.`
+      : `La añadí durante esta sesión, pero no pude guardarla en este dispositivo.`;
+  }
+
+  if (/^(?:mis notas|lista de notas|ver notas|qué notas tengo|que notas tengo)$/u.test(normalized)) {
+    if (!state.notes.length) return "Todavía no tienes notas. Puedes decirme “añade nota Título: contenido”.";
+    const items = state.notes.slice(0, 8).map((note, index) => `${index + 1}. ${note.title}`);
+    const remaining = state.notes.length - items.length;
+    return `Tienes ${state.notes.length} notas:\n${items.join("\n")}${remaining ? `\nY ${remaining} más.` : ""}`;
+  }
+
+  const noteMatch = message.match(/^(?:añade|agrega|crea|guarda|anota)\s+(?:una\s+)?nota\s+(.+)$/iu);
+  if (noteMatch) {
+    const content = noteMatch[1].trim();
+    const separator = content.indexOf(":");
+    const title = (separator < 0 ? content : content.slice(0, separator)).trim();
+    const body = separator < 0 ? "" : content.slice(separator + 1).trim();
+    if (!title) return "Dime un título para la nota, por ejemplo: “añade nota Idea: llamar a Ana”.";
+    if (title.length > 80 || body.length > 2000) {
+      return "El título puede tener hasta 80 caracteres y el contenido hasta 2000.";
+    }
+
+    state.notes.unshift({ id: createId(), title, body, updatedAt: new Date().toISOString() });
+    const saved = saveState();
+    return saved
+      ? `He guardado la nota “${title}”.`
+      : `La añadí durante esta sesión, pero no pude guardarla en este dispositivo.`;
+  }
+
+  return "Aún estoy aprendiendo. Prueba “ayuda”, “mis tareas”, “mis notas” o “añade tarea …”.";
 }
 
 function renderTasks() {
@@ -413,9 +530,23 @@ function setTimerDuration(minutes) {
 
 viewContainer.addEventListener("submit", event => {
   const form = event.target.closest('[data-form="task"]');
-  if (!form) return;
+  if (form) {
+    event.preventDefault();
+    addTask(form.elements.task.value);
+    return;
+  }
+
+  const carlForm = event.target.closest('[data-form="carl"]');
+  if (!carlForm) return;
   event.preventDefault();
-  addTask(form.elements.task.value);
+  const message = carlForm.elements.message.value.trim();
+  if (!message) return;
+  carlMessages.push({ role: "user", text: message });
+  carlMessages.push({ role: "assistant", text: getCarlReply(message) });
+  render();
+  const messages = viewContainer.querySelector("#carl-messages");
+  messages.scrollTop = messages.scrollHeight;
+  viewContainer.querySelector("#carl-input").focus();
 });
 
 document.querySelector("#note-form").addEventListener("submit", event => {
