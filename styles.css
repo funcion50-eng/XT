@@ -1,19 +1,26 @@
 :root {
   color-scheme: light;
-  --page: #f4f7fb;
-  --surface: #ffffff;
-  --surface-soft: #f7f9fc;
-  --text: #192334;
-  --muted: #7a8799;
-  --line: #e8edf3;
-  --accent: #5d70e8;
-  --accent-strong: #4c5fd0;
-  --accent-soft: #eef0ff;
+  --page: #eee7ef;
+  --surface: #fffbfd;
+  --surface-soft: #f7f0f5;
+  --text: #30202e;
+  --muted: #837283;
+  --line: #e4d9e3;
+  --accent: #9f355f;
+  --accent-strong: #74274b;
+  --accent-soft: #f2e5ed;
+  --accent-border: #e4c7d5;
+  --accent-shadow: rgba(159, 53, 95, 0.24);
+  --focus-ring: rgba(159, 53, 95, 0.35);
+  --progress-track: #ece3eb;
+  --progress-gradient: linear-gradient(90deg, #9f355f, #704276);
+  --hero-gradient: linear-gradient(117deg, #782544 0%, #8f325e 58%, #633e73 100%);
+  --accent-glow: rgba(159, 53, 95, 0.05);
   --mint: #dff6ee;
   --mint-ink: #267c61;
   --orange: #fff0de;
   --orange-ink: #b87221;
-  --danger: #d75555;
+  --danger: #c64b61;
   --shadow: 0 14px 40px rgba(31, 48, 84, 0.055);
   font-family: "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
@@ -46,7 +53,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(93, 112, 232, 0.35);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -100,7 +107,7 @@ textarea:focus-visible {
   place-items: center;
   border-radius: 12px;
   background: var(--accent);
-  box-shadow: 0 7px 16px rgba(93, 112, 232, 0.25);
+  box-shadow: 0 7px 16px var(--accent-shadow);
   color: white;
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 20px;
@@ -342,8 +349,8 @@ textarea:focus-visible {
   height: 33px;
   place-items: center;
   border-radius: 50%;
-  background: #e9eaff;
-  color: #5666ce;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
   font-family: "Manrope", sans-serif;
   font-size: 13px;
   font-weight: 800;
@@ -429,7 +436,7 @@ textarea:focus-visible {
   overflow: hidden;
   padding: 26px 29px;
   border: 0;
-  background: linear-gradient(117deg, #596de4 0%, #7180e8 61%, #8b94ed 100%);
+  background: var(--hero-gradient);
   color: white;
 }
 
@@ -553,23 +560,23 @@ textarea:focus-visible {
   overflow: hidden;
   appearance: none;
   border-radius: 99px;
-  background: #eff1f8;
+  background: var(--progress-track);
 }
 
 .progress-track::-webkit-progress-bar {
   border-radius: inherit;
-  background: #eff1f8;
+  background: var(--progress-track);
 }
 
 .progress-track::-webkit-progress-value {
   border-radius: inherit;
-  background: linear-gradient(90deg, #6979e9, #8a94f0);
+  background: var(--progress-gradient);
   transition: width 250ms ease;
 }
 
 .progress-track::-moz-progress-bar {
   border-radius: inherit;
-  background: linear-gradient(90deg, #6979e9, #8a94f0);
+  background: var(--progress-gradient);
 }
 
 .progress-caption {
@@ -599,7 +606,7 @@ textarea:focus-visible {
 
 .text-input:focus,
 .quick-add input:focus {
-  border-color: #a7b0f5;
+  border-color: var(--accent-border);
   outline: none;
   background: var(--surface);
 }
@@ -787,7 +794,7 @@ textarea:focus-visible {
 
 .quick-action:hover {
   transform: translateY(-2px);
-  border-color: #d3d8fb;
+  border-color: var(--accent-border);
   box-shadow: var(--shadow);
 }
 
@@ -904,7 +911,7 @@ textarea:focus-visible {
 }
 
 .filter-button.is-active {
-  border-color: #dfe2ff;
+  border-color: var(--accent-border);
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-weight: 700;
@@ -1028,7 +1035,7 @@ textarea:focus-visible {
   margin: 16px 0;
   border: 7px solid var(--accent-soft);
   border-radius: 50%;
-  box-shadow: 0 0 0 12px rgba(93, 112, 232, 0.035);
+  box-shadow: 0 0 0 12px var(--accent-glow);
 }
 
 .timer-ring span {
@@ -1071,7 +1078,7 @@ textarea:focus-visible {
 }
 
 .timer-option.is-active {
-  border-color: #dfe2ff;
+  border-color: var(--accent-border);
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-weight: 700;
@@ -1235,17 +1242,27 @@ textarea:focus-visible {
 
 .dark-theme {
   color-scheme: dark;
-  --page: #151a25;
-  --surface: #1d2431;
-  --surface-soft: #222a39;
-  --text: #e9edf5;
-  --muted: #9aa7b9;
-  --line: #2c3545;
-  --accent-soft: #2d345b;
+  --page: #1b141d;
+  --surface: #271d29;
+  --surface-soft: #302331;
+  --text: #f4eaf1;
+  --muted: #b5a3b4;
+  --line: #443545;
+  --accent: #d45582;
+  --accent-strong: #e783a7;
+  --accent-soft: #47263e;
+  --accent-border: #71435b;
+  --accent-shadow: rgba(212, 85, 130, 0.28);
+  --focus-ring: rgba(212, 85, 130, 0.45);
+  --progress-track: #433241;
+  --progress-gradient: linear-gradient(90deg, #cf4e7b, #9962a0);
+  --hero-gradient: linear-gradient(117deg, #5b1e3c 0%, #6d2b53 58%, #473157 100%);
+  --accent-glow: rgba(212, 85, 130, 0.08);
   --mint: #233c37;
   --mint-ink: #84d6b6;
   --orange: #413526;
   --orange-ink: #efbb75;
+  --danger: #ef7187;
   --shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
 }
 
@@ -1254,7 +1271,7 @@ textarea:focus-visible {
 }
 
 .dark-theme .progress-track {
-  background: #30394a;
+  background: var(--progress-track);
 }
 
 .dark-theme .task-title {
@@ -1270,8 +1287,8 @@ textarea:focus-visible {
 }
 
 .dark-theme .topbar-avatar {
-  background: #2d345b;
-  color: #b8c0ff;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .dark-theme .empty-state {
